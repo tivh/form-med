@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->darkMode(true)
             ->colors([
-                'primary' => Color::Red,
+                'primary' => Color::hex('#C83333'),
                 'gray' => Color::Slate,
             ])
             ->sidebarCollapsibleOnDesktop()

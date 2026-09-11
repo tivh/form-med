@@ -3,15 +3,15 @@
 @section('content')
 <style>
     body {
-        background: #b91c1c !important;
+        background: #962626 !important;
     }
     main {
         padding-bottom: 0 !important;
     }
     .login-hero {
-        background: radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.5), transparent 50%),
-            radial-gradient(circle at 80% 0%, rgba(185, 28, 28, 0.4), transparent 45%),
-            linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #b91c1c 100%);
+        background: radial-gradient(circle at 20% 20%, rgba(200, 51, 51, 0.5), transparent 50%),
+            radial-gradient(circle at 80% 0%, rgba(150, 38, 38, 0.4), transparent 45%),
+            linear-gradient(135deg, #962626 0%, #BF2D2D 50%, #962626 100%);
     }
     .glass-card {
         backdrop-filter: blur(14px);

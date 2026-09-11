@@ -28,7 +28,7 @@
         .header {
             margin-bottom: 40px;
             padding-bottom: 20px;
-            border-bottom: 3px solid #dc2626;
+            border-bottom: 3px solid #BF2D2D;
         }
         
         .header h1 {
@@ -66,7 +66,7 @@
             gap: 12px;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #dc2626;
+            border-bottom: 2px solid #BF2D2D;
         }
         
         .section-number {
@@ -76,7 +76,7 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: #dc2626;
+            background: #BF2D2D;
             color: white;
             font-weight: bold;
             font-size: 14px;
@@ -556,7 +556,7 @@
                         <div class="field-value empty">Nenhuma opção marcada</div>
                     @endif
                     @if($submission->conflict_roles_details && in_array('Não', (array)$submission->investigated_for) === false)
-                        <div style="margin-top: 8px; padding: 8px; background: #fef2f2; border-left: 3px solid #dc2626;">
+                        <div style="margin-top: 8px; padding: 8px; background: #fcf5f5; border-left: 3px solid #BF2D2D;">
                             <strong style="color: #991b1b; font-size: 12px;">Detalhes:</strong>
                             <div style="margin-top: 4px; font-size: 12px; color: #7f1d1d;">{{ $submission->conflict_roles_details }}</div>
                         </div>

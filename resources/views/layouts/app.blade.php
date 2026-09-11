@@ -15,11 +15,30 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#fef2f2',
-                            100: '#fee2e2',
-                            500: '#ef4444',
-                            600: '#dc2626',
-                            700: '#b91c1c',
+                            50: '#fcf5f5',
+                            100: '#faebeb',
+                            200: '#f1cccc',
+                            300: '#e9adad',
+                            400: '#d97070',
+                            500: '#C83333',
+                            600: '#BF2D2D',
+                            700: '#962626',
+                            800: '#781f1f',
+                            900: '#621919',
+                            950: '#3c0f0f',
+                        },
+                        red: {
+                            50: '#fcf5f5',
+                            100: '#faebeb',
+                            200: '#f1cccc',
+                            300: '#e9adad',
+                            400: '#d97070',
+                            500: '#C83333',
+                            600: '#BF2D2D',
+                            700: '#962626',
+                            800: '#781f1f',
+                            900: '#621919',
+                            950: '#3c0f0f',
                         }
                     }
                 }
@@ -57,9 +76,9 @@
         .dark input[type="email"]:focus,
         .dark select:focus,
         .dark textarea:focus {
-            border-color: #ef4444;
+            border-color: #C83333;
             outline: none;
-            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+            box-shadow: 0 0 0 2px rgba(200, 51, 51, 0.2);
         }
         .dark input::placeholder,
         .dark textarea::placeholder {
@@ -72,8 +91,8 @@
         }
         .dark .step-pill.is-active,
         .dark .step-pill[data-active="true"] {
-            background-color: #dc2626 !important;
-            border-color: #ef4444 !important;
+            background-color: #BF2D2D !important;
+            border-color: #C83333 !important;
             color: #ffffff !important;
         }
     </style>

@@ -1,9 +1,9 @@
 <style>
     /* Vitória Hospitalar Custom Red & White/Dark Branding Styles */
     :root {
-        --vh-primary: #dc2626;
-        --vh-primary-dark: #b91c1c;
-        --vh-primary-light: #fef2f2;
+        --vh-primary: #C83333;
+        --vh-primary-dark: #962626;
+        --vh-primary-light: #fcf5f5;
     }
 
     /* Light mode specific */
@@ -15,14 +15,14 @@
 
     html:not(.dark) .fi-sidebar-item-active > a,
     html:not(.dark) .fi-sidebar-item-active > button {
-        background-color: #fef2f2 !important;
-        color: #dc2626 !important;
-        border-left: 3px solid #dc2626;
+        background-color: #fcf5f5 !important;
+        color: #C83333 !important;
+        border-left: 3px solid #C83333;
         font-weight: 600 !important;
     }
 
     html:not(.dark) .fi-sidebar-item-active svg {
-        color: #dc2626 !important;
+        color: #C83333 !important;
     }
 
     html:not(.dark) .fi-section, 
@@ -40,14 +40,14 @@
 
     .dark .fi-sidebar-item-active > a,
     .dark .fi-sidebar-item-active > button {
-        background-color: rgba(220, 38, 38, 0.15) !important;
-        color: #f87171 !important;
-        border-left: 3px solid #ef4444;
+        background-color: rgba(200, 51, 51, 0.15) !important;
+        color: #d97070 !important;
+        border-left: 3px solid #C83333;
         font-weight: 600 !important;
     }
 
     .dark .fi-sidebar-item-active svg {
-        color: #f87171 !important;
+        color: #d97070 !important;
     }
 
     .dark .fi-section, 
@@ -71,11 +71,11 @@
 
     /* Primary buttons */
     .fi-btn-primary {
-        background-color: #dc2626 !important;
+        background-color: #C83333 !important;
         transition: all 0.2s ease-in-out;
     }
     .fi-btn-primary:hover {
-        background-color: #b91c1c !important;
+        background-color: #962626 !important;
         transform: translateY(-1px);
     }
 </style>
