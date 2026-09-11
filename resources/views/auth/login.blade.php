@@ -31,8 +31,8 @@
 
     <div class="w-full max-w-md glass-card rounded-3xl p-8 md:p-9 fade-up" id="login-card">
         <div class="flex flex-col items-center mb-7 space-y-2 text-center">
-            <div class="bg-slate-900 rounded-2xl px-6 py-4 shadow-lg border border-slate-800 w-full max-w-[340px] flex items-center justify-center">
-                <img src="{{ asset('Logo/logo-vitoriahspitalar2.png') }}" alt="Logo" class="h-20 sm:h-24 md:h-28 w-auto max-w-full object-contain" />
+            <div class="bg-slate-200 rounded-xl p-3 shadow-inner border border-slate-300">
+                <img src="{{ asset('Logo/logo-vitoriahspitalar2.png') }}" alt="Logo" class="h-20 sm:h-24 w-auto object-contain" />
             </div>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900">Acesso administrativo</h1>
             <p class="text-sm text-slate-600">Somente usuários autorizados.</p>

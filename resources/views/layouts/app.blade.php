@@ -109,8 +109,8 @@
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-colors duration-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             <a href="{{ route('forms.list') }}" class="flex items-center space-x-3 min-w-0 group">
-                <div class="bg-slate-900 dark:bg-slate-950 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 border border-slate-800 shadow-sm group-hover:bg-black transition shrink-0 flex items-center">
-                    <img src="{{ asset('Logo/logo-vitoriahspitalar2.png') }}" alt="Logo" class="h-10 sm:h-12 md:h-14 w-auto max-w-[200px] sm:max-w-[240px] md:max-w-[280px] object-contain" />
+                <div class="bg-red-50 dark:bg-red-950/50 rounded-xl p-1.5 border border-red-100 dark:border-red-900/50 group-hover:bg-red-100 dark:group-hover:bg-red-900/80 transition shrink-0">
+                    <img src="{{ asset('Logo/logo-vitoriahspitalar2.png') }}" alt="Logo" class="h-12 sm:h-14 w-auto object-contain" />
                 </div>
                 <div class="min-w-0">
                     <p class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-red-600 dark:text-red-400 font-bold">Vitória Hospitalar</p>

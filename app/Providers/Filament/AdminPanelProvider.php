@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('filament')
             ->brandName('Vitória Hospitalar')
             ->brandLogo(fn () => asset('Logo/logo-vitoriahspitalar2.png'))
-            ->brandLogoHeight('3.5rem')
+            ->brandLogoHeight('3.75rem')
             ->favicon(fn () => asset('favicon.ico'))
             ->font('Inter')
             ->login()

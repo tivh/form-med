@@ -56,57 +56,35 @@
         border: 1px solid #1e293b !important;
     }
 
-    /* Brand logo container - General & Topbar / Sidebar */
+    /* Brand logo container */
     .fi-logo {
-        height: auto !important;
-        min-height: 3.25rem !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        background-color: #0f172a !important;
-        padding: 0.4rem 0.85rem !important;
-        border-radius: 0.75rem !important;
-        border: 1px solid #1e293b !important;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        height: 3.75rem !important;
+        display: flex;
+        align-items: center;
     }
 
     .fi-logo img {
-        height: 3.25rem !important;
+        height: 3.75rem !important;
         width: auto !important;
-        max-width: 220px !important;
-        object-fit: contain !important;
+        max-width: 100% !important;
+        object-fit: contain;
     }
 
-    .fi-sidebar-header {
-        height: auto !important;
-        min-height: 4.5rem !important;
-        padding-top: 0.5rem !important;
-        padding-bottom: 0.5rem !important;
-    }
-
-    /* Filament Login Page Logo Frame - Enlarged & Distinct */
+    /* Filament Login Page Logo - Enlarged size without dark background */
     .fi-simple-layout .fi-logo,
     .fi-simple-header .fi-logo,
     .fi-simple-main .fi-logo {
         height: auto !important;
-        min-height: 5rem !important;
-        display: inline-flex !important;
-        align-items: center !important;
+        display: flex !important;
         justify-content: center !important;
-        background-color: #0f172a !important;
-        padding: 1rem 1.75rem !important;
-        border-radius: 1.25rem !important;
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-        border: 1px solid #1e293b !important;
-        margin: 0.5rem auto 1.25rem auto !important;
     }
 
     .fi-simple-layout .fi-logo img,
     .fi-simple-header .fi-logo img,
     .fi-simple-main .fi-logo img {
-        height: 5rem !important;
-        max-height: 5.5rem !important;
+        height: 5.5rem !important;
+        max-height: 6rem !important;
         width: auto !important;
-        max-width: 320px !important;
         object-fit: contain !important;
     }
 
