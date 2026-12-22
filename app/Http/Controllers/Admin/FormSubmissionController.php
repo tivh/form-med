@@ -81,10 +81,30 @@ class FormSubmissionController extends Controller
         ]);
     }
 
+    public function print(Request $request, FormSubmission $submission): View
+    {
+        abort_unless($request->user()->canAccess('form-med'), 403);
+
+        $personType = $submission->registration_type === 'pj' ? 'pj' : 'pf';
+        $documents = array_map(fn (array $document) => [
+            'label' => $document['title'],
+            'version' => $document['version'],
+            'text' => $document['text'],
+        ], LegalDocument::loadTermsDocuments()[$personType]);
+
+        return view('admin.submissions.print', [
+            'submission' => $submission,
+            'terms' => Setting::get("terms_{$personType}", ''),
+            'documents' => $documents,
+        ]);
+    }
+
     public function toggleVerified(Request $request, FormSubmission $submission): RedirectResponse
     {
+        abort_unless($request->user()->canAccess('form-med'), 403);
+
         $submission->update([
-            'verified' => (bool) $request->boolean('verified'),
+            'verified' => $request->boolean('verified'),
         ]);
 
         return back()->with('status', 'Status de verificação atualizado com sucesso.');
@@ -113,63 +133,23 @@ class FormSubmissionController extends Controller
         return redirect()->route('admin.submissions.index')->with('status', 'Registro excluído com sucesso.');
     }
 
-    public function download(FormSubmission $submission)
+    public function download(Request $request, FormSubmission $submission)
     {
-        $requiredDocumentKey = request()->get('required_doc');
-        if ($requiredDocumentKey) {
-            $requiredDocuments = is_array($submission->required_documents) ? $submission->required_documents : [];
-            $doc = $requiredDocuments[$requiredDocumentKey] ?? null;
-
-            if (!$doc || empty($doc['path']) || !Storage::disk('private_uploads')->exists($doc['path'])) {
-                abort(404);
-            }
-
-            return Storage::disk('private_uploads')->download($doc['path'], $doc['original_name'] ?? basename($doc['path']));
+        if ($request->query->has('required_doc')) {
+            $key = $request->query('required_doc');
+            $documents = is_array($submission->required_documents) ? $submission->required_documents : [];
+            $doc = is_string($key) ? ($documents[$key] ?? null) : null;
+        } else {
+            $index = $request->query('doc', '0');
+            $documents = is_array($submission->documents) ? $submission->documents : [];
+            $doc = is_string($index) && ctype_digit($index) ? ($documents[(int) $index] ?? null) : null;
         }
 
-        $documents = is_array($submission->documents) ? $submission->documents : [];
-        $index = (int) request()->get('doc', 0);
-        $doc = $documents[$index] ?? null;
-
-        if (!$doc || empty($doc['path']) || !Storage::disk('private_uploads')->exists($doc['path'])) {
+        if (!is_array($doc) || empty($doc['path']) || !Storage::disk('private_uploads')->exists($doc['path'])) {
             abort(404);
         }
 
-        $downloadName = $doc['original_name'] ?? basename($doc['path']);
-
-        return Storage::disk('private_uploads')->download($doc['path'], $downloadName);
-    }
-
-    public function print(FormSubmission $submission)
-    {
-        $isPj = $submission->registration_type === 'pj';
-        $personType = $isPj ? 'pj' : 'pf';
-        $documents = [
-            [
-                'key' => 'code_of_conduct',
-                'label' => 'Código de conduta',
-                'text' => LegalDocument::getDocument('code_of_conduct', $personType, 'Código de conduta', Setting::get("code_of_conduct_{$personType}", ''), Setting::get("code_of_conduct_version_{$personType}", 'v1.0'))['text'],
-                'version' => LegalDocument::getDocument('code_of_conduct', $personType, 'Código de conduta', Setting::get("code_of_conduct_{$personType}", ''), Setting::get("code_of_conduct_version_{$personType}", 'v1.0'))['version'],
-            ],
-            [
-                'key' => 'integrity_policy',
-                'label' => 'Política de integridade',
-                'text' => LegalDocument::getDocument('integrity_policy', $personType, 'Política de integridade', Setting::get("integrity_policy_{$personType}", ''), Setting::get("integrity_policy_version_{$personType}", 'v1.0'))['text'],
-                'version' => LegalDocument::getDocument('integrity_policy', $personType, 'Política de integridade', Setting::get("integrity_policy_{$personType}", ''), Setting::get("integrity_policy_version_{$personType}", 'v1.0'))['version'],
-            ],
-            [
-                'key' => 'data_protection',
-                'label' => 'Termo de proteção de dados pessoais - LGPD',
-                'text' => LegalDocument::getDocument('data_protection', $personType, 'Termo de proteção de dados pessoais - LGPD', Setting::get("data_protection_{$personType}", ''), Setting::get("data_protection_version_{$personType}", 'v1.0'))['text'],
-                'version' => LegalDocument::getDocument('data_protection', $personType, 'Termo de proteção de dados pessoais - LGPD', Setting::get("data_protection_{$personType}", ''), Setting::get("data_protection_version_{$personType}", 'v1.0'))['version'],
-            ],
-        ];
-
-        return view('admin.submissions.print', [
-            'submission' => $submission,
-            'terms' => Setting::get($submission->registration_type === 'pj' ? 'terms_pj' : 'terms_pf', ''),
-            'documents' => $documents,
-        ]);
+        return $this->downloadPrivateFile($doc['path'], $doc['original_name'] ?? null);
     }
 
     public function export(Request $request)

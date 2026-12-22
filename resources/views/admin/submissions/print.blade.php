@@ -663,6 +663,7 @@
                             Li e aceito os documentos referentes a este cadastro.
                             <span class="compliance-answer-status">✓ Aceitos</span>
                         </span>
+                        <div class="terms-content">Os textos abaixo são as versões atualmente configuradas e podem ser diferentes das apresentadas no envio.</div>
 
                         @foreach($documents ?? [] as $document)
                             <div class="terms-content" style="margin-top: 14px; border-top: 1px solid #e5e7eb; padding-top: 10px;">

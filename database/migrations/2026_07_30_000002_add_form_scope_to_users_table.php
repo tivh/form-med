@@ -1,4 +1,3 @@
-// database/migrations/2026_07_30_000002_add_form_scope_to_users_table.php
 <?php
 
 use Illuminate\Database\Migrations\Migration;

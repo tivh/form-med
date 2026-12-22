@@ -423,4 +423,38 @@ class FormSubmissionValidationTest extends TestCase
             ->assertOk()
             ->assertSee('Cliente para Impressão');
     }
+
+    public function test_pf_submission_requires_nacionalidade_and_profissao(): void
+    {
+        Storage::fake('private_uploads');
+
+        $response = $this->post(route('forms.submit', ['form' => 'form-med']), [
+            'registration_type' => 'pf',
+            'nome' => 'Pessoa Fisica',
+            'cpf' => '123.456.789-09',
+            'endereco' => 'Rua das Flores, 123',
+            'email' => 'pf@example.com',
+            'telefone' => '(11) 99999-9999',
+            'testemunha_nome' => 'Testemunha PF',
+            'testemunha_email' => 'testemunha@example.com',
+            'doc_checklist' => ['Documentos pessoais dos representantes (CNH ou RG)'],
+            'compliance_policies' => ['Nenhum'],
+            'investigated_for' => ['Não'],
+            'law_12846_compliant' => '1',
+            'lgpd_compliant' => '1',
+            'conflict_roles' => ['Nenhuma das opções acima'],
+            'public_power_relatives' => 'nao',
+            'internal_relationships' => 'nao',
+            'employee_shareholding' => 'nao',
+            'conflict_situation' => 'nao',
+            'competitor_relationships' => 'nao',
+            'legal_declaration' => 'concorda',
+            'legal_representative' => 'Pessoa Responsavel',
+            'legal_representative_cpf' => '123.456.789-09',
+            'legal_representative_date' => '2026-08-03',
+            'documents' => [UploadedFile::fake()->create('docs.pdf', 100, 'application/pdf')],
+        ]);
+
+        $response->assertSessionHasErrors(['nacionalidade', 'profissao']);
+    }
 }

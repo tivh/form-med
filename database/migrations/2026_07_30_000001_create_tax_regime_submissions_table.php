@@ -1,4 +1,3 @@
-// database/migrations/2026_07_30_000001_create_tax_regime_submissions_table.php
 <?php
 
 use Illuminate\Database\Migrations\Migration;
