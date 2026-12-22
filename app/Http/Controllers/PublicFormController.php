@@ -33,7 +33,7 @@ class PublicFormController extends Controller
     public function show(string $form): View
     {
         $formConfig = $this->availableForm($form);
-        $termsDocuments = $this->loadTermsDocuments();
+        $termsDocuments = LegalDocument::loadTermsDocuments();
 
         return view($formConfig['view'], [
             'form' => $formConfig,
@@ -421,48 +421,4 @@ class PublicFormController extends Controller
         return config('forms', []);
     }
 
-    private function loadTermsDocuments(): array
-    {
-        $definitions = [
-            'code_of_conduct' => 'Código de conduta',
-            'integrity_policy' => 'Política de integridade',
-            'data_protection' => 'Termo de proteção de dados pessoais - LGPD',
-        ];
-
-        $documents = [
-            'pf' => [],
-            'pj' => [],
-        ];
-
-        foreach (['pf', 'pj'] as $personType) {
-            $fallbackType = $personType === 'pf' ? 'pj' : 'pf';
-
-            foreach ($definitions as $documentKey => $title) {
-                $fallbackText = (string) Setting::get("{$documentKey}_{$personType}", '');
-                $fallbackVersion = (string) Setting::get("{$documentKey}_version_{$personType}", 'v1.0');
-
-                if (trim($fallbackText) === '') {
-                    $fallbackText = (string) Setting::get("{$documentKey}_{$fallbackType}", '');
-                    $fallbackVersion = (string) Setting::get("{$documentKey}_version_{$fallbackType}", $fallbackVersion);
-                }
-
-                $document = LegalDocument::getDocument($documentKey, $personType, $title, $fallbackText, $fallbackVersion);
-
-                if (trim((string) ($document['text'] ?? '')) === '') {
-                    $fallbackDocument = LegalDocument::getDocument($documentKey, $fallbackType, $title, $fallbackText, $fallbackVersion);
-                    if (trim((string) ($fallbackDocument['text'] ?? '')) !== '') {
-                        $document = $fallbackDocument;
-                    }
-                }
-
-                if (trim((string) ($document['text'] ?? '')) === '') {
-                    $document['text'] = 'Conteúdo indisponível no momento. O aceite deste documento continua obrigatório para concluir o envio.';
-                }
-
-                $documents[$personType][$documentKey] = $document;
-            }
-        }
-
-        return $documents;
-    }
 }

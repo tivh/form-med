@@ -14,6 +14,48 @@ class LegalDocument extends Model
         'text',
     ];
 
+    public static function loadTermsDocuments(): array
+    {
+        $definitions = [
+            'code_of_conduct' => 'Código de conduta',
+            'integrity_policy' => 'Política de integridade',
+            'data_protection' => 'Termo de proteção de dados pessoais - LGPD',
+        ];
+
+        $documents = ['pf' => [], 'pj' => []];
+
+        foreach (['pf', 'pj'] as $personType) {
+            $fallbackType = $personType === 'pf' ? 'pj' : 'pf';
+
+            foreach ($definitions as $documentKey => $title) {
+                $fallbackText = (string) Setting::get("{$documentKey}_{$personType}", '');
+                $fallbackVersion = (string) Setting::get("{$documentKey}_version_{$personType}", 'v1.0');
+
+                if (trim($fallbackText) === '') {
+                    $fallbackText = (string) Setting::get("{$documentKey}_{$fallbackType}", '');
+                    $fallbackVersion = (string) Setting::get("{$documentKey}_version_{$fallbackType}", $fallbackVersion);
+                }
+
+                $document = static::getDocument($documentKey, $personType, $title, $fallbackText, $fallbackVersion);
+
+                if (trim((string) ($document['text'] ?? '')) === '') {
+                    $fallbackDocument = static::getDocument($documentKey, $fallbackType, $title, $fallbackText, $fallbackVersion);
+                    if (trim((string) ($fallbackDocument['text'] ?? '')) !== '') {
+                        $document = $fallbackDocument;
+                    }
+                }
+
+                if (trim((string) ($document['text'] ?? '')) === '') {
+                    $document['text'] = 'Conteúdo indisponível no momento. O aceite deste documento continua obrigatório para concluir o envio.';
+                }
+
+                $documents[$personType][$documentKey] = $document;
+            }
+        }
+
+        return $documents;
+    }
+
     public static function getDocument(string $documentKey, string $personType, string $title, string $fallbackText = '', string $fallbackVersion = 'v1.0'): array
     {
         $document = static::query()

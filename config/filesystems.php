@@ -48,13 +48,22 @@ return [
         ],
 
         'private_uploads' => [
-            'driver' => 'local',
-            'root' => storage_path('app/private/uploads'),
-            'visibility' => 'private',
-            'throw' => false,
-            'report' => false,
+    'driver' => 'local',
+    'root' => storage_path('app/private/uploads'),
+    'visibility' => 'private',
+    'throw' => false,
+    'report' => false,
+    'permissions' => [
+        'file' => [
+            'public' => 0775,
+            'private' => 0775,
         ],
-
+        'dir' => [
+            'public' => 0775,
+            'private' => 0775,
+        ],
+    ],
+],
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
